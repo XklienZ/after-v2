@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>After v2</title>
+    <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+    <div class="play-overlay active">
+        <span>
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+                <path d="M39 27 L73 50 L39 73 Z" fill="white"/>
+            </svg>
+        </span>
+    </div>
+    <div class="loading">
+        <span>Loading...</span>
+    </div>
+    <div id="camera" class="camera">
+        <div id="camera2" class="camera">
+            <div id="camera3" class="camera">
+                <canvas id="particles"></canvas>
+                <canvas id="line-trail"></canvas>
+                <div class="bg">
+                </div>
+            
+                <div id="scanner">
+                    <svg width="24px" height="24px" version="1.1" viewBox="0 -960 960 960" xmlns="http://www.w3.org/2000/svg">
+                        <rect x="41.71" y="-918.29" width="876.58" height="876.58" fill="none" stroke="#fff" stroke-width="5.8302"/>
+                        <g fill="#fff" fill-opacity=".99225">
+                        <circle cx="480" cy="-38.852" r="38.852"/>
+                        <circle cx="921.15" cy="-480" r="38.852"/>
+                        <circle cx="38.852" cy="-480" r="38.852"/>
+                        <circle cx="480" cy="-921.15" r="38.852"/>
+                        </g>
+                    </svg>
+                    <div class="scan-laser"></div>
+                    <div class="scan-crosshair">+</div>
+                </div>
+                
+                <div class="vignette-overlay"></div>
+                
+                <div class="scan-label">
+                    <div class="label-overlay"></div>
+                    <div class="label-name"></div>
+                </div>
+                
+                <div class="love-words">
+                    <span class="love-word">LOVE!</span>
+                    <span class="love-word">LOVE!</span>
+                    <span class="love-word">LOVE!</span>
+                </div>
+                <div class="love-words love-words-2">
+                    <span class="love-word">LOVE!</span>
+                    <span class="love-word">LOVE!</span>
+                    <span class="love-word">LOVE!</span>
+                </div>
+                <svg class="heart-pixel heart-pixel-1" width="24px" height="24px" version="1.1" viewBox="0 -960 960 960" xmlns="http://www.w3.org/2000/svg">
+                    <g fill="#fe5252" fill-opacity=".99225">
+                    <rect x="400" y="-794" width="160" height="160"/>
+                    <rect x="236" y="-958" width="160" height="160"/>
+                    <rect x="564" y="-958" width="160" height="160"/>
+                    <rect x="729.37" y="-792.63" width="157.26" height="461.66"/>
+                    <g transform="translate(0 11.644)">
+                    <rect x="400" y="-173.64" width="160" height="160"/>
+                    <rect x="236" y="-337.64" width="160" height="160"/>
+                    <rect x="564" y="-337.64" width="160" height="160"/>
+                    </g>
+                    <rect x="73.368" y="-792.63" width="157.26" height="461.66"/>
+                    </g>
+                </svg>
+                <svg class="heart-pixel heart-pixel-2" width="24px" height="24px" version="1.1" viewBox="0 -960 960 960" xmlns="http://www.w3.org/2000/svg">
+                    <g fill="#fe5252" fill-opacity=".99225">
+                    <rect x="400" y="-794" width="160" height="160"/>
+                    <rect x="236" y="-958" width="160" height="160"/>
+                    <rect x="564" y="-958" width="160" height="160"/>
+                    <rect x="729.37" y="-792.63" width="157.26" height="461.66"/>
+                    <g transform="translate(0 11.644)">
+                    <rect x="400" y="-173.64" width="160" height="160"/>
+                    <rect x="236" y="-337.64" width="160" height="160"/>
+                    <rect x="564" y="-337.64" width="160" height="160"/>
+                    </g>
+                    <rect x="73.368" y="-792.63" width="157.26" height="461.66"/>
+                    </g>
+                </svg>
+                <svg class="heart-pixel heart-pixel-3" width="24px" height="24px" version="1.1" viewBox="0 -960 960 960" xmlns="http://www.w3.org/2000/svg">
+                    <g fill="#fe5252" fill-opacity=".99225">
+                    <rect x="400" y="-794" width="160" height="160"/>
+                    <rect x="236" y="-958" width="160" height="160"/>
+                    <rect x="564" y="-958" width="160" height="160"/>
+                    <rect x="729.37" y="-792.63" width="157.26" height="461.66"/>
+                    <g transform="translate(0 11.644)">
+                    <rect x="400" y="-173.64" width="160" height="160"/>
+                    <rect x="236" y="-337.64" width="160" height="160"/>
+                    <rect x="564" y="-337.64" width="160" height="160"/>
+                    </g>
+                    <rect x="73.368" y="-792.63" width="157.26" height="461.66"/>
+                    </g>
+                </svg>
+
+                <svg class="doodle doodle-01 anim-dragonfly" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" fill="none" stroke="#3e3e3e" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="60" cy="20" r="4"/>
+                    <path d="M58 28 C57 52, 57 78, 60 104 C63 78, 63 52, 62 28 Z"/>
+                    <g class="wing-l">
+                      <path d="M56 32 C38 20, 20 18, 18 24 C16 30, 38 36, 56 36"/>
+                      <path d="M56 40 C34 40, 14 48, 16 54 C18 60, 40 50, 56 44"/>
+                    </g>
+                    <g class="wing-r">
+                      <path d="M64 32 C82 20, 100 18, 102 24 C104 30, 82 36, 64 36"/>
+                      <path d="M64 40 C86 40, 106 48, 104 54 C102 60, 80 50, 64 44"/>
+                    </g>
+
+                </svg>
+                <svg class="doodle doodle-02 anim-diamond" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" fill="none" stroke="#3e3e3e" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                    <polygon points="40,42 80,42 96,58 60,96 24,58"/>
+                    <line x1="24" y1="58" x2="96" y2="58"/>
+                    <polyline points="40,42 46,58 60,96 74,58 80,42"/>
+                    <polyline points="46,58 60,42 74,58"/>
+                    <g class="rays">
+                      <line x1="60" y1="18" x2="60" y2="28"/>
+                      <line x1="36" y1="24" x2="41" y2="33"/>
+                      <line x1="84" y1="24" x2="79" y2="33"/>
+                      <line x1="16" y1="40" x2="25" y2="45"/>
+                      <line x1="104" y1="40" x2="95" y2="45"/>
+                      <line x1="10" y1="62" x2="18" y2="62"/>
+                      <line x1="110" y1="62" x2="102" y2="62"/>
+                      <line x1="20" y1="84" x2="28" y2="78"/>
+                      <line x1="100" y1="84" x2="92" y2="78"/>
+                      <line x1="38" y1="104" x2="43" y2="96"/>
+                      <line x1="82" y1="104" x2="77" y2="96"/>
+                      <line x1="60" y1="112" x2="60" y2="104"/>
+                    </g>
+
+                </svg>
+                <svg class="doodle doodle-03 anim-sway-center" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 100" fill="none" stroke="#3e3e3e" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                    <ellipse cx="60" cy="40" rx="7" ry="5" transform="rotate(-15 60 40)"/>
+                    <path d="M53 38 C32 22, 12 28, 16 44 C20 58, 42 52, 54 43"/>
+                    <path d="M50 39 C36 30, 22 34, 24 43 C26 51, 40 48, 50 42"/>
+                    <path d="M67 38 C88 22, 108 28, 104 44 C100 58, 78 52, 66 43"/>
+                    <path d="M70 39 C84 30, 98 34, 96 43 C94 51, 80 48, 70 42"/>
+                    <path d="M57 45 C50 62, 48 76, 54 90 L61 84 C57 72, 58 60, 60 45"/>
+                    <path d="M62 45 C68 62, 76 74, 86 84 L92 78 C82 68, 72 58, 65 44"/>
+
+                </svg>
+                <svg class="doodle doodle-04 anim-breathe anim-spark-dots" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 140 100" fill="none" stroke="#3e3e3e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <g transform="translate(48, 56)">
+                      <circle cx="0" cy="0" r="2" fill="#3e3e3e"/>
+                      <path d="M0 -3 C-6 -18, 6 -18, 0 -3"/>
+                      <path d="M2 -2 C16 -14, 20 -2, 2 -2"/>
+                      <path d="M3 1 C18 8, 12 18, 3 1"/>
+                      <path d="M0 3 C4 20, -8 18, 0 3"/>
+                      <path d="M-2 1 C-18 10, -18 -2, -2 1"/>
+                      <path d="M-2 -2 C-16 -12, -8 -20, -2 -2"/>
+                    </g>
+                    <g transform="translate(92, 48) scale(1.1)">
+                      <circle cx="0" cy="0" r="2" fill="#3e3e3e"/>
+                      <path d="M0 -3 C-6 -18, 6 -18, 0 -3"/>
+                      <path d="M2 -2 C16 -14, 20 -2, 2 -2"/>
+                      <path d="M3 1 C18 8, 12 18, 3 1"/>
+                      <path d="M0 3 C4 20, -8 18, 0 3"/>
+                      <path d="M-2 1 C-18 10, -18 -2, -2 1"/>
+                      <path d="M-2 -2 C-16 -12, -8 -20, -2 -2"/>
+                    </g>
+                    <line x1="20" y1="36" x2="10" y2="30"/>
+                    <line x1="18" y1="56" x2="8" y2="58"/>
+                    <line x1="26" y1="74" x2="18" y2="82"/>
+                    <line x1="72" y1="22" x2="70" y2="10"/>
+                    <line x1="118" y1="34" x2="128" y2="28"/>
+                    <line x1="122" y1="54" x2="132" y2="56"/>
+                    <line x1="112" y1="74" x2="120" y2="82"/>
+                    <line x1="56" y1="84" x2="54" y2="94"/>
+                    <circle cx="32" cy="24" r="2" fill="#3e3e3e" stroke="none"/>
+                    <circle cx="96" cy="18" r="2" fill="#3e3e3e" stroke="none"/>
+                    <circle cx="70" cy="54" r="2" fill="#3e3e3e" stroke="none"/>
+                    <circle cx="74" cy="78" r="2" fill="#3e3e3e" stroke="none"/>
+                    <circle cx="38" cy="86" r="2" fill="#3e3e3e" stroke="none"/>
+
+                </svg>
+                <svg class="doodle doodle-05 anim-sway-bottom" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 120" fill="#3e3e3e" stroke="#3e3e3e" stroke-width="2" stroke-linecap="round">
+                    <path d="M22 104 C54 84, 72 48, 60 16" fill="none"/>
+                    <line x1="40" y1="88" x2="28" y2="82"/>
+                    <circle cx="25" cy="80" r="3" stroke="none"/>
+                    <line x1="50" y1="72" x2="36" y2="66"/>
+                    <circle cx="33" cy="65" r="3" stroke="none"/>
+                    <line x1="56" y1="54" x2="42" y2="48"/>
+                    <circle cx="39" cy="47" r="3" stroke="none"/>
+                    <line x1="58" y1="36" x2="46" y2="30"/>
+                    <circle cx="43" cy="29" r="3" stroke="none"/>
+                    <line x1="46" y1="84" x2="62" y2="84"/>
+                    <circle cx="65" cy="84" r="3" stroke="none"/>
+                    <line x1="54" y1="68" x2="70" y2="68"/>
+                    <circle cx="73" cy="68" r="3" stroke="none"/>
+                    <line x1="60" y1="50" x2="76" y2="48"/>
+                    <circle cx="79" cy="48" r="3" stroke="none"/>
+                    <line x1="62" y1="32" x2="74" y2="28"/>
+                    <circle cx="77" cy="27" r="3" stroke="none"/>
+                    <circle cx="58" cy="14" r="3.5" stroke="none"/>
+
+                </svg>
+                <svg class="doodle doodle-06 anim-sway-bottom" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" fill="#3e3e3e" stroke="#3e3e3e" stroke-width="2" stroke-linecap="round">
+                    <path d="M96 102 C72 80, 48 52, 24 22" fill="none"/>
+                    <ellipse cx="22" cy="24" rx="10" ry="6" transform="rotate(-35 22 24)"/>
+                    <ellipse cx="42" cy="30" rx="10" ry="6" transform="rotate(-70 42 30)"/>
+                    <ellipse cx="30" cy="48" rx="10" ry="6" transform="rotate(-15 30 48)"/>
+                    <ellipse cx="60" cy="48" rx="10" ry="6" transform="rotate(-75 60 48)"/>
+                    <ellipse cx="48" cy="66" rx="10" ry="6" transform="rotate(-10 48 66)"/>
+                    <ellipse cx="76" cy="66" rx="10" ry="6" transform="rotate(-75 76 66)"/>
+                    <ellipse cx="66" cy="84" rx="10" ry="6" transform="rotate(-10 66 84)"/>
+
+                </svg>
+                <svg class="doodle doodle-07 anim-sway-bottom" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 120" fill="none" stroke="#3e3e3e" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M52 108 C54 78, 52 52, 54 26"/>
+                    <circle cx="54" cy="18" r="6"/>
+                    <path d="M50 13 L58 13"/>
+                    <path d="M52 62 C40 58, 32 56, 26 56"/>
+                    <circle cx="20" cy="56" r="6"/>
+                    <path d="M53 46 C64 42, 72 40, 76 38"/>
+                    <circle cx="82" cy="36" r="6"/>
+                    <path d="M52 84 C40 82, 34 74, 30 68 C38 70, 46 76, 52 84 Z"/>
+
+                </svg>
+                <svg class="doodle doodle-08 anim-sway-bottom" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80" fill="#3e3e3e" stroke="#3e3e3e" stroke-width="2" stroke-linecap="round">
+                    <line x1="40" y1="68" x2="40" y2="30" fill="none"/>
+                    <circle cx="40" cy="24" r="6" stroke="none"/>
+                    <path d="M40 56 C24 52, 18 40, 22 36 C28 36, 36 44, 40 56 Z" stroke="none"/>
+                    <path d="M40 54 C54 50, 60 40, 56 36 C50 36, 44 44, 40 54 Z" stroke="none"/>
+
+                </svg>
+                <svg class="doodle doodle-09 anim-sway-bottom" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 130" fill="none" stroke="#3e3e3e" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M50 116 L50 48"/>
+                    <path d="M50 50 C34 46, 30 28, 30 18"/>
+                    <path d="M50 50 C42 40, 42 26, 42 16"/>
+                    <path d="M50 50 C58 40, 58 26, 58 16"/>
+                    <path d="M50 50 C66 46, 70 28, 70 18"/>
+                    <circle cx="30" cy="18" r="2.5" fill="#3e3e3e" stroke="none"/>
+                    <circle cx="42" cy="16" r="2.5" fill="#3e3e3e" stroke="none"/>
+                    <circle cx="58" cy="16" r="2.5" fill="#3e3e3e" stroke="none"/>
+                    <circle cx="70" cy="18" r="2.5" fill="#3e3e3e" stroke="none"/>
+                    <path d="M50 86 C36 74, 24 80, 22 92 C34 86, 44 88, 50 92 Z" fill="#3e3e3e" stroke="none"/>
+                    <path d="M50 84 C64 70, 76 76, 78 90 C66 84, 56 86, 50 90 Z" fill="#3e3e3e" stroke="none"/>
+
+                </svg>
+                <svg class="doodle doodle-10 anim-heart" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80" fill="none" stroke="#3e3e3e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M40 66 C26 52, 14 38, 16 26 C18 16, 30 14, 40 26 C50 14, 62 16, 64 26 C66 38, 54 52, 40 66 Z"/>
+
+                </svg>
+                <svg class="doodle doodle-11 anim-spin" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 60 60" fill="none" stroke="#3e3e3e" stroke-width="2.5" stroke-linecap="round">
+                    <line x1="30" y1="10" x2="30" y2="50"/>
+                    <line x1="10" y1="30" x2="50" y2="30"/>
+                    <line x1="16" y1="16" x2="44" y2="44"/>
+                    <line x1="44" y1="16" x2="16" y2="44"/>
+
+                </svg>
+                <svg class="doodle doodle-12 anim-draw" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 40" fill="none" stroke="#3e3e3e" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M24 20 C24 12, 34 12, 34 20 C34 28, 20 30, 16 20 C12 10, 42 26, 60 18 C78 10, 108 26, 104 20 C100 12, 86 12, 86 20 C86 26, 94 26, 94 20"/>
+
+                </svg>
+                <svg class="doodle doodle-13 anim-draw" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 40" fill="none" stroke="#3e3e3e" stroke-width="2.5" stroke-linecap="round">
+                    <path d="M12 16 C30 10, 50 26, 66 20 C82 14, 100 28, 118 20 C134 12, 148 16, 152 22"/>
+
+                </svg>
+                <svg class="doodle doodle-14 anim-rain" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80" fill="#3e3e3e">
+                    <path d="M26 26 C26 26, 18 42, 18 48 C18 53, 22 57, 26 57 C30 57, 34 53, 34 48 C34 42, 26 26, 26 26 Z"/>
+                    <path d="M46 16 C46 16, 39 30, 39 36 C39 40, 42 44, 46 44 C50 44, 53 40, 53 36 C53 30, 46 16, 46 16 Z"/>
+                    <path d="M44 48 C44 48, 39 58, 39 62 C39 66, 41 68, 44 68 C47 68, 49 66, 49 62 C49 58, 44 48, 44 48 Z"/>
+
+                </svg>
+                <svg class="doodle doodle-15 anim-burst" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 70" fill="#3e3e3e">
+                    <path d="M42 54 C30 38, 16 20, 22 14 C28 8, 40 34, 44 54 Z"/>
+                    <path d="M50 54 C46 32, 46 10, 52 10 C58 10, 58 32, 54 54 Z"/>
+                    <path d="M58 54 C70 38, 84 20, 78 14 C72 8, 60 34, 56 54 Z"/>
+
+                </svg>
+
+                <canvas id="maskCanvas"></canvas>
+                <div class="footage-container">
+                    <div class="main-footage" data-name="Tra">
+                        <img id="f1-main">
+                    </div>
+                </div>
+                <span class="main-text-container">
+                    <span class="main-text"></span>
+                    <span class="cursor-text sleeping"></span>
+                </span>
+                <div class="footage-container footage-container-2">
+                    <div class="main-footage-2" data-name="Lan">
+                        <img id="f2-main">
+                    </div>
+                </div>
+                <div class="border-footage border-footage-1" data-name="Tra">
+                    <img id="f1-border">
+                </div>
+                <div class="border-footage border-footage-2" data-name="Lan">
+                    <img id="f2-border">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="desktop-only-message">
+        <p>Halaman ini hanya bisa dibuka di desktop / laptop.</p>
+    </div>
+
+    <script type="module">
+        import { isDesktop } from "./js/desktopOnly.js";
+
+        if (isDesktop()) {
+            import("./js/main.js");
+        } else {
+            document.body.classList.add("not-desktop");
+        }
+    </script>
+</body>
+</html>
