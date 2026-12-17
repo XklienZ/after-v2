@@ -9,6 +9,7 @@ body{
     display: flex;
     justify-content: space-between;
     user-select: none;
+    font-family: 'Poppins', sans-serif;
 }
 
 .camera {
