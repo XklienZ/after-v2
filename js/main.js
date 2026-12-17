@@ -8,7 +8,7 @@ let hasClicked = false;
 let isStarted = false;
 
 const mainFootage = document.querySelector(".main-footage")
-const audio = new Audio("../assets/backsound.mp3")
+const audio = new Audio("/after-v2/assets/backsound.mp3")
 audio.loop = true
 audio.preload = "auto"
 
